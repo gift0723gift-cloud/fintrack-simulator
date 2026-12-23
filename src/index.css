@@ -1,3 +1,91 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+  --bg-canvas: #090b0c;
+  --bg-surface: #111417;
+  --bg-elevated: #171c20;
+  --text-primary: #f4f4f5;
+  --accent: #10b981;
+  --accent-soft: #34d399;
+  --accent-ring: rgba(52, 211, 153, 0.85);
+}
+
+@layer base {
+  html,
+  body {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    caret-color: var(--accent-soft);
+    overflow-x: clip;
+    overscroll-behavior-x: none;
+    max-width: 100%;
+    scrollbar-color: rgba(255, 255, 255, 0.16) var(--bg-canvas);
+    scrollbar-width: thin;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html,
+    body {
+      scroll-behavior: auto;
+    }
+  }
+
+  #root {
+    overflow-x: clip;
+    width: 100%;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: #04130d;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Тёмные скроллбары (убирают белые полосы Windows Chrome) */
+* {
+  scrollbar-color: rgba(255, 255, 255, 0.14) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(52, 211, 153, 0.45);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
